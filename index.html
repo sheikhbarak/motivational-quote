@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motivational Quote App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-quote-left"></i>
+                <span>QuoteApp</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#quote-finder" class="nav-link" data-section="quote-finder">
+                        <i class="fas fa-search"></i>
+                        <span>Quote Finder</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#collections" class="nav-link" data-section="collections">
+                        <i class="fas fa-bookmark"></i>
+                        <span>Collections</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#books" class="nav-link" data-section="books">
+                        <i class="fas fa-book"></i>
+                        <span>Books</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#profile" class="nav-link" data-section="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="auth-nav" id="auth-nav">
+                <!-- Will be populated by JavaScript based on auth state -->
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your personal motivational space</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Quote of the Day</h3>
+                            <p>"The only way to do great work is to love what you do."</p>
+                            <span class="author">- Steve Jobs</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Your Progress</h3>
+                            <p>You've saved 12 quotes this week</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Favorites</h3>
+                            <p>8 quotes in your favorites</p>
+                            <button class="btn-secondary">View All</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Daily Streak</h3>
+                            <p>5 days of daily inspiration</p>
+                            <span class="streak-count">🔥 5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card email-subscription-card">
+                        <div class="card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Daily Email Quotes</h3>
+                            <p id="email-subscription-status">Get motivational quotes delivered to your inbox</p>
+                            <button class="btn-primary" id="setup-email-btn" onclick="openEmailModal()">
+                                <i class="fas fa-cog"></i>
+                                Setup Email Delivery
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Finder Section -->
+        <section id="quote-finder" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Quote Finder</h1>
+                    <p>Discover inspiring quotes by category, author, or keyword</p>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search for quotes, authors, or keywords..." class="search-input">
+                        <button class="search-btn">Search</button>
+                    </div>
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">All</button>
+                    <button class="filter-tab" data-category="motivation">Motivation</button>
+                    <button class="filter-tab" data-category="success">Success</button>
+                    <button class="filter-tab" data-category="wisdom">Wisdom</button>
+                    <button class="filter-tab" data-category="happiness">Happiness</button>
+                    <button class="filter-tab" data-category="courage">Courage</button>
+                    <button class="filter-tab" data-category="leadership">Leadership</button>
+                    <button class="filter-tab" data-category="dreams">Dreams</button>
+                    <button class="filter-tab" data-category="growth">Growth</button>
+                    <button class="filter-tab" data-category="resilience">Resilience</button>
+                </div>
+                
+                <div class="quotes-grid" id="quotes-container">
+                    <!-- Quotes will be dynamically loaded here -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="btn-secondary" id="load-more-btn">Load More Quotes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collections Section -->
+        <section id="collections" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Collections</h1>
+                    <p>Organize your favorite quotes into custom collections</p>
+                </div>
+                
+                <div class="collections-header">
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Create New Collection
+                    </button>
+                </div>
+                
+                <div class="collections-view">
+                    <div class="collections-tabs">
+                        <button class="collection-tab active" data-view="favorites">
+                            <i class="fas fa-heart"></i>
+                            My Favorites
+                        </button>
+                        <button class="collection-tab" data-view="categories">
+                            <i class="fas fa-folder"></i>
+                            By Category
+                        </button>
+                    </div>
+                    
+                    <div id="favorites-view" class="collection-content active">
+                        <div class="collection-header-info">
+                            <h3>Your Favorite Quotes</h3>
+                            <p id="favorites-count">0 quotes saved</p>
+                        </div>
+                        <div id="saved-quotes-container" class="quotes-grid">
+                            <div class="empty-state">
+                                <i class="fas fa-heart"></i>
+                                <h3>No favorites yet</h3>
+                                <p>Start saving quotes from the Quote Finder to see them here!</p>
+                                <button class="btn-primary" onclick="showSection('quote-finder')">
+                                    <i class="fas fa-search"></i>
+                                    Discover Quotes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="categories-view" class="collection-content">
+                        <div class="collection-header-info">
+                            <h3>Quotes by Category</h3>
+                            <p>Your saved quotes organized by category</p>
+                        </div>
+                        <div id="category-collections-container" class="collections-grid">
+                            <!-- Category collections will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Profile</h1>
+                    <p>Manage your account and preferences</p>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <div class="profile-card">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h3>John Doe</h3>
+                                <p>john.doe@example.com</p>
+                                <span class="member-since">Member since Jan 2024</span>
+                            </div>
+                            <button class="btn-secondary">Edit Profile</button>
+                        </div>
+                        
+                        <div class="stats-card">
+                            <h4>Your Stats</h4>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Quotes Saved</span>
+                                <span class="stat-value">47</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Collections Created</span>
+                                <span class="stat-value">3</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Days Active</span>
+                                <span class="stat-value">12</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-main">
+                        <div class="settings-section">
+                            <h3>Preferences</h3>
+                            <div class="setting-item">
+                                <label>Daily Quote Notifications</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="notifications" checked>
+                                    <label for="notifications" class="slider"></label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Email Updates</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="email-updates">
+                                    <label for="email-updates" class="slider"></label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label>Theme</label>
+                                <select class="theme-select">
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="auto">Auto</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-item">
+                                <i class="fas fa-bookmark"></i>
+                                <span>Added quote to "Morning Motivation"</span>
+                                <time>2 hours ago</time>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Liked a quote by Maya Angelou</span>
+                                <time>1 day ago</time>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-plus"></i>
+                                <span>Created "Success Mindset" collection</span>
+                                <time>3 days ago</time>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Book Recommendations Section -->
+        <section id="books" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Book Recommendations</h1>
+                    <p>Discover powerful books to accelerate your personal growth and success</p>
+                </div>
+
+                <!-- Search and Filter Controls -->
+                <div class="books-controls">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="book-search" placeholder="Search books, authors, or topics...">
+                            <button id="clear-book-search" class="clear-search">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-container">
+                        <div class="filter-tabs" id="book-categories">
+                            <div class="filter-tab book-filter-tab active" data-category="all">
+                                <i class="fas fa-th"></i>
+                                All Books
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="personal-development">
+                                <i class="fas fa-user-plus"></i>
+                                Personal Development
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="mindset">
+                                <i class="fas fa-brain"></i>
+                                Mindset
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="leadership">
+                                <i class="fas fa-crown"></i>
+                                Leadership
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="productivity">
+                                <i class="fas fa-rocket"></i>
+                                Productivity
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="health">
+                                <i class="fas fa-heart"></i>
+                                Health & Wellness
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="finance">
+                                <i class="fas fa-dollar-sign"></i>
+                                Finance
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="creativity">
+                                <i class="fas fa-palette"></i>
+                                Creativity
+                            </div>
+                            <div class="filter-tab book-filter-tab" data-category="resilience">
+                                <i class="fas fa-shield-alt"></i>
+                                Resilience
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Books Section -->
+                <div class="recommendations-section">
+                    <h2><i class="fas fa-star"></i> Recommended for You</h2>
+                    <div class="recommendations-grid" id="recommended-books">
+                        <!-- Dynamic recommended books will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- All Books Section -->
+                <div class="books-section">
+                    <div class="books-header">
+                        <h2 id="books-section-title">All Books</h2>
+                        <div class="books-count">
+                            <span id="books-count">0</span> books found
+                        </div>
+                    </div>
+                    
+                    <div class="books-grid" id="books-container">
+                        <!-- Dynamic book cards will be inserted here -->
+                    </div>
+
+                    <div class="load-more-container">
+                        <button id="load-more-books" class="btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Load More Books
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interest Selection Modal -->
+                <div id="interests-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>What are you interested in?</h2>
+                            <p>Select topics that interest you to get personalized book recommendations</p>
+                        </div>
+                        
+                        <div class="modal-body">
+                            <div class="interests-grid">
+                                <div class="interest-tag" data-interest="productivity">
+                                    <i class="fas fa-clock"></i>
+                                    Productivity
+                                </div>
+                                <div class="interest-tag" data-interest="leadership">
+                                    <i class="fas fa-users"></i>
+                                    Leadership
+                                </div>
+                                <div class="interest-tag" data-interest="mindfulness">
+                                    <i class="fas fa-om"></i>
+                                    Mindfulness
+                                </div>
+                                <div class="interest-tag" data-interest="success">
+                                    <i class="fas fa-trophy"></i>
+                                    Success
+                                </div>
+                                <div class="interest-tag" data-interest="habits">
+                                    <i class="fas fa-repeat"></i>
+                                    Habits
+                                </div>
+                                <div class="interest-tag" data-interest="creativity">
+                                    <i class="fas fa-palette"></i>
+                                    Creativity
+                                </div>
+                                <div class="interest-tag" data-interest="finance">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    Finance
+                                </div>
+                                <div class="interest-tag" data-interest="communication">
+                                    <i class="fas fa-comments"></i>
+                                    Communication
+                                </div>
+                                <div class="interest-tag" data-interest="resilience">
+                                    <i class="fas fa-mountain"></i>
+                                    Resilience
+                                </div>
+                                <div class="interest-tag" data-interest="wellness">
+                                    <i class="fas fa-heart"></i>
+                                    Wellness
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-footer">
+                            <button id="skip-interests" class="btn-secondary">Skip</button>
+                            <button id="save-interests" class="btn-primary">
+                                <i class="fas fa-check"></i>
+                                Get Recommendations
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Quote Customization Modal -->
+    <div id="customization-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Customize Your Quote</h2>
+                <button class="modal-close" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="customization-container">
+                    <!-- Quote Preview -->
+                    <div class="quote-preview-section">
+                        <div id="quote-preview" class="quote-preview-card">
+                            <div class="quote-preview-text">"Sample quote text will appear here"</div>
+                            <div class="quote-preview-author">- Author Name</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Customization Options -->
+                    <div class="customization-options">
+                        <div class="customization-tabs">
+                            <button class="custom-tab active" data-tab="background">
+                                <i class="fas fa-image"></i>
+                                Background
+                            </button>
+                            <button class="custom-tab" data-tab="typography">
+                                <i class="fas fa-font"></i>
+                                Typography
+                            </button>
+                            <button class="custom-tab" data-tab="themes">
+                                <i class="fas fa-palette"></i>
+                                Themes
+                            </button>
+                            <button class="custom-tab" data-tab="collections">
+                                <i class="fas fa-folder"></i>
+                                Collections
+                            </button>
+                        </div>
+                        
+                        <!-- Background Tab -->
+                        <div id="background-tab" class="custom-tab-content active">
+                            <h3>Background Options</h3>
+                            <div class="background-options">
+                                <div class="background-colors">
+                                    <h4>Solid Colors</h4>
+                                    <div class="color-grid">
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #667eea, #764ba2)" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #f093fb, #f5576c)" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #4facfe, #00f2fe)" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #43e97b, #38f9d7)" style="background: linear-gradient(135deg, #43e97b, #38f9d7);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #fa709a, #fee140)" style="background: linear-gradient(135deg, #fa709a, #fee140);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #a8edea, #fed6e3)" style="background: linear-gradient(135deg, #a8edea, #fed6e3);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #ff9a9e, #fecfef)" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);"></div>
+                                        <div class="color-option" data-bg="linear-gradient(135deg, #ffecd2, #fcb69f)" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="background-images">
+                                    <h4>Background Images</h4>
+                                    <div class="image-grid">
+                                        <div class="image-option" data-bg-image="url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><pattern id=\"grain\" width=\"100\" height=\"100\" patternUnits=\"userSpaceOnUse\"><circle cx=\"20\" cy=\"20\" r=\"1\" fill=\"%23ffffff\" opacity=\"0.1\"/><circle cx=\"80\" cy=\"40\" r=\"1\" fill=\"%23ffffff\" opacity=\"0.1\"/><circle cx=\"40\" cy=\"80\" r=\"1\" fill=\"%23ffffff\" opacity=\"0.1\"/></pattern></defs><rect width=\"100\" height=\"100\" fill=\"%23667eea\"/><rect width=\"100\" height=\"100\" fill=\"url(%23grain)\"/></svg>')">
+                                            <span>Starry Night</span>
+                                        </div>
+                                        <div class="image-option" data-bg-image="url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><linearGradient id=\"mountain\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"%234facfe\"/><stop offset=\"100%\" stop-color=\"%2300f2fe\"/></linearGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(%23mountain)\"/><polygon points=\"0,100 30,60 60,80 100,40 100,100\" fill=\"%23ffffff\" opacity=\"0.1\"/></svg>')">
+                                            <span>Mountains</span>
+                                        </div>
+                                        <div class="image-option" data-bg-image="url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><radialGradient id=\"sunset\"><stop offset=\"0%\" stop-color=\"%23fa709a\"/><stop offset=\"100%\" stop-color=\"%23fee140\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(%23sunset)\"/><circle cx=\"80\" cy=\"20\" r=\"8\" fill=\"%23ffffff\" opacity=\"0.8\"/></svg>')">
+                                            <span>Sunset</span>
+                                        </div>
+                                        <div class="image-option" data-bg-image="url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><rect width=\"100\" height=\"100\" fill=\"%2343e97b\"/><path d=\"M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z\" fill=\"%2338f9d7\" opacity=\"0.7\"/></svg>')">
+                                            <span>Nature</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Typography Tab -->
+                        <div id="typography-tab" class="custom-tab-content">
+                            <h3>Typography Options</h3>
+                            <div class="typography-options">
+                                <div class="font-family-section">
+                                    <h4>Font Family</h4>
+                                    <select id="font-family-select">
+                                        <option value="'Inter', sans-serif">Inter (Default)</option>
+                                        <option value="'Playfair Display', serif">Playfair Display</option>
+                                        <option value="'Roboto', sans-serif">Roboto</option>
+                                        <option value="'Merriweather', serif">Merriweather</option>
+                                        <option value="'Lato', sans-serif">Lato</option>
+                                        <option value="'Montserrat', sans-serif">Montserrat</option>
+                                        <option value="'Dancing Script', cursive">Dancing Script</option>
+                                        <option value="'Crimson Text', serif">Crimson Text</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="font-size-section">
+                                    <h4>Font Size</h4>
+                                    <input type="range" id="font-size-slider" min="14" max="32" value="18" step="1">
+                                    <span id="font-size-value">18px</span>
+                                </div>
+                                
+                                <div class="text-color-section">
+                                    <h4>Text Color</h4>
+                                    <div class="text-color-options">
+                                        <div class="text-color-option active" data-color="#333333" style="background: #333333;"></div>
+                                        <div class="text-color-option" data-color="#ffffff" style="background: #ffffff; border: 2px solid #ddd;"></div>
+                                        <div class="text-color-option" data-color="#667eea" style="background: #667eea;"></div>
+                                        <div class="text-color-option" data-color="#e74c3c" style="background: #e74c3c;"></div>
+                                        <div class="text-color-option" data-color="#f39c12" style="background: #f39c12;"></div>
+                                        <div class="text-color-option" data-color="#27ae60" style="background: #27ae60;"></div>
+                                        <div class="text-color-option" data-color="#8e44ad" style="background: #8e44ad;"></div>
+                                        <div class="text-color-option" data-color="#34495e" style="background: #34495e;"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-align-section">
+                                    <h4>Text Alignment</h4>
+                                    <div class="text-align-options">
+                                        <button class="align-btn active" data-align="center">
+                                            <i class="fas fa-align-center"></i>
+                                        </button>
+                                        <button class="align-btn" data-align="left">
+                                            <i class="fas fa-align-left"></i>
+                                        </button>
+                                        <button class="align-btn" data-align="right">
+                                            <i class="fas fa-align-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Themes Tab -->
+                        <div id="themes-tab" class="custom-tab-content">
+                            <h3>Quote Themes</h3>
+                            <div class="theme-options">
+                                <div class="theme-option active" data-theme="modern">
+                                    <div class="theme-preview modern-theme">
+                                        <div class="theme-quote">"Quote"</div>
+                                        <div class="theme-author">Author</div>
+                                    </div>
+                                    <span>Modern</span>
+                                </div>
+                                
+                                <div class="theme-option" data-theme="classic">
+                                    <div class="theme-preview classic-theme">
+                                        <div class="theme-quote">"Quote"</div>
+                                        <div class="theme-author">Author</div>
+                                    </div>
+                                    <span>Classic</span>
+                                </div>
+                                
+                                <div class="theme-option" data-theme="elegant">
+                                    <div class="theme-preview elegant-theme">
+                                        <div class="theme-quote">"Quote"</div>
+                                        <div class="theme-author">Author</div>
+                                    </div>
+                                    <span>Elegant</span>
+                                </div>
+                                
+                                <div class="theme-option" data-theme="minimal">
+                                    <div class="theme-preview minimal-theme">
+                                        <div class="theme-quote">"Quote"</div>
+                                        <div class="theme-author">Author</div>
+                                    </div>
+                                    <span>Minimal</span>
+                                </div>
+                                
+                                <div class="theme-option" data-theme="bold">
+                                    <div class="theme-preview bold-theme">
+                                        <div class="theme-quote">"Quote"</div>
+                                        <div class="theme-author">Author</div>
+                                    </div>
+                                    <span>Bold</span>
+                                </div>
+                                
+                                <div class="theme-option" data-theme="artistic">
+                                    <div class="theme-preview artistic-theme">
+                                        <div class="theme-quote">"Quote"</div>
+                                        <div class="theme-author">Author</div>
+                                    </div>
+                                    <span>Artistic</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Collections Tab -->
+                        <div id="collections-tab" class="custom-tab-content">
+                            <h3>Save to Collection</h3>
+                            <div class="collection-options">
+                                <div class="existing-collections">
+                                    <h4>Existing Collections</h4>
+                                    <div id="existing-collections-list">
+                                        <div class="collection-item active" data-collection="favorites">
+                                            <i class="fas fa-heart"></i>
+                                            <span>My Favorites</span>
+                                            <span class="collection-count">0 quotes</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="new-collection">
+                                    <h4>Create New Collection</h4>
+                                    <div class="new-collection-form">
+                                        <input type="text" id="new-collection-name" placeholder="Enter collection name...">
+                                        <button id="create-collection-btn" class="btn-secondary">
+                                            <i class="fas fa-plus"></i>
+                                            Create
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="cancel-customization" class="btn-secondary">Cancel</button>
+                <button id="save-customized-quote" class="btn-primary">
+                    <i class="fas fa-save"></i>
+                    Save Quote
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Preferences Modal -->
+    <div id="email-modal" class="modal">
+        <div class="modal-content email-modal-content">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-envelope"></i>
+                    Daily Email Quotes Setup
+                </h2>
+                <button class="close-modal" onclick="closeEmailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="email-setup-form">
+                    <!-- Email Address Section -->
+                    <div class="form-section">
+                        <h3>
+                            <i class="fas fa-at"></i>
+                            Email Address
+                        </h3>
+                        <div class="form-group">
+                            <input type="email" id="email-address" placeholder="Enter your email address" required>
+                            <small class="form-help">We'll send your daily quotes to this email address</small>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Time Section -->
+                    <div class="form-section">
+                        <h3>
+                            <i class="fas fa-clock"></i>
+                            Delivery Time
+                        </h3>
+                        <div class="form-group">
+                            <select id="delivery-time">
+                                <option value="06:00">6:00 AM</option>
+                                <option value="07:00">7:00 AM</option>
+                                <option value="08:00" selected>8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                            </select>
+                            <small class="form-help">Choose when you'd like to receive your daily quote</small>
+                        </div>
+                    </div>
+
+                    <!-- Quote Categories Section -->
+                    <div class="form-section">
+                        <h3>
+                            <i class="fas fa-tags"></i>
+                            Quote Categories
+                        </h3>
+                        <div class="form-group">
+                            <div class="categories-grid" id="email-categories-grid">
+                                <!-- Categories will be populated by JavaScript -->
+                            </div>
+                            <small class="form-help">Select categories for personalized quotes (leave empty for all categories)</small>
+                        </div>
+                    </div>
+
+                    <!-- Frequency Section -->
+                    <div class="form-section">
+                        <h3>
+                            <i class="fas fa-calendar-alt"></i>
+                            Frequency
+                        </h3>
+                        <div class="form-group">
+                            <div class="frequency-options">
+                                <label class="frequency-option">
+                                    <input type="radio" name="frequency" value="daily" checked>
+                                    <span class="frequency-label">
+                                        <i class="fas fa-calendar-day"></i>
+                                        Daily
+                                    </span>
+                                </label>
+                                <label class="frequency-option">
+                                    <input type="radio" name="frequency" value="weekdays">
+                                    <span class="frequency-label">
+                                        <i class="fas fa-briefcase"></i>
+                                        Weekdays Only
+                                    </span>
+                                </label>
+                                <label class="frequency-option">
+                                    <input type="radio" name="frequency" value="weekly">
+                                    <span class="frequency-label">
+                                        <i class="fas fa-calendar-week"></i>
+                                        Weekly
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personalization Section -->
+                    <div class="form-section">
+                        <h3>
+                            <i class="fas fa-user"></i>
+                            Personalization
+                        </h3>
+                        <div class="form-group">
+                            <input type="text" id="user-name" placeholder="Your name (optional)">
+                            <small class="form-help">We'll use this to personalize your emails</small>
+                        </div>
+                    </div>
+
+                    <!-- Current Status -->
+                    <div class="form-section" id="current-subscription" style="display: none;">
+                        <h3>
+                            <i class="fas fa-info-circle"></i>
+                            Current Subscription
+                        </h3>
+                        <div class="subscription-status">
+                            <div class="status-item">
+                                <span class="status-label">Status:</span>
+                                <span class="status-value" id="subscription-status">Active</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Email:</span>
+                                <span class="status-value" id="subscription-email">-</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Time:</span>
+                                <span class="status-value" id="subscription-time">-</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Last Sent:</span>
+                                <span class="status-value" id="subscription-last-sent">-</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Next Send:</span>
+                                <span class="status-value" id="subscription-next-send">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeEmailModal()">Cancel</button>
+                <button class="btn-outline" id="test-email-btn" onclick="sendTestEmail()">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Test Email
+                </button>
+                <button class="btn-primary" id="save-email-preferences" onclick="saveEmailPreferences()">
+                    <i class="fas fa-save"></i>
+                    Save Preferences
+                </button>
+                <button class="btn-danger" id="unsubscribe-btn" onclick="unsubscribeFromEmails()" style="display: none;">
+                    <i class="fas fa-unlink"></i>
+                    Unsubscribe
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="resend-config.js"></script>
+    <script src="quotes-database.js"></script>
+    <script src="books-database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
